@@ -156,50 +156,25 @@ class LinkedList {
     }
 
     insertAt(index, value){
-        let newNode = new Node(value);
-        let previousNodeIndex = index - 1;
-        let currentIndex = 0;
-        let currentNode = this.head;
-        let totalSize = this.size;
 
-        if (index < 0 || index >= totalSize){
-            throw new RangeError("Index out of bounds");
-        } else {
-            while (currentIndex < previousNodeIndex){
-                currentNode = currentNode.nextNode;
-                currentIndex++;
-            }
+        let newNode = new Node (value);
+        let currentNodeAtIndex = this.atIndex(index);
+        let previousNode = this.atIndex(index -1);
 
-            // nextNode is the current actual node at the index submitted to the funtion
-            let nextNode = currentNode.nextNode; // current node here is the node before the index given to the function
-            currentNode.nextNode = newNode; // change the currentNode i.e previous node's next node to the new node
-            newNode.nextNode = nextNode; // change this newNode next node to the original node at that was at this position before
-
-            this.size++;
-        }
+        previousNode.nextNode = newNode;
+        newNode.nextNode = currentNodeAtIndex;
+        
+        this.size++;
     }
 
-    removeAt(index){ // 2
-        // should remove the node at given index
-
-        let currentIndex = 0;
-        let previousNodeIndex = index - 1; // 1
-        let currentNode = this.head;
-        let totalSize = this.size; // 5
-
-        if (index < 0 || index >= totalSize){
-            throw new RangeError("Index out of bounds!");
-        } else {
-            // while loop upto previous index of the given index to find the previous node
-            while (currentIndex < previousNodeIndex){ // 0 < 1 -> 1 < 1
-                currentNode = currentNode.nextNode;
-                currentIndex++;                         // 1
-            }
-            let nodeToRemove = currentNode.nextNode; // node to remove is the current node at given index
-            currentNode.nextNode = nodeToRemove.nextNode; // change the previous node's next node to the next node of nodeToRemove
-
-            this.size--;
-        }
+    removeAt(index){ 
+        
+        let previousNode = this.atIndex(index - 1);
+        let currentNodeAtIndex = this.atIndex(index);
+        
+        previousNode.nextNode = currentNodeAtIndex.nextNode;
+        
+        this.size--;
     }
 }
 
